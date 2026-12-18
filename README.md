@@ -2,7 +2,7 @@
 
 # Hi, I'm Haiyan Qin
 
-**AI Infrastructure Researcher · ApxInf Core Developer · Ph.D. Student, Beihang University**
+**AI Infrastructure Researcher · ApxInf Core Developer · MiniCPM Ambassador (Season 2) · Ph.D. Student, Beihang University**
 
 [Website](https://qhy991.github.io/) · [Google Scholar](https://scholar.google.com/citations?user=zzmYq9QAAAAJ&hl=en) · [Get in touch](mailto:haiyanq@buaa.edu.cn)
 
@@ -20,14 +20,17 @@ I build **AI agents that generate and optimize executable systems and hardware**
 
 - **AI + EDA** — RTL generation, multimodal circuit understanding, and multi-agent design.
 - **AI systems** — GPU kernel generation and optimization, compiler co-design, and reproducible evaluation.
+- **On-device inference** — Apple silicon and mobile deployment: Metal and ANE kernels, low-bit weights, and apps that run a model on a phone.
 - **AI hardware** — Computing-in-memory, FPGA deployment, and circuit optimization.
 
-> **Currently:** Turning expert kernel-optimization methods into executable workflows that connect generation, profiling, and evaluation.
+> **Currently:** Turning expert kernel-optimization methods into executable workflows — now as [EvoInf-EvoEngine](https://github.com/infinigence/EvoInf-EvoEngine), where coding agents profile a whole engine, test one change at a time, and ship only what an independent verifier accepts.
 
 ## Selected achievements
 
 - Helped Infinigence AI achieve first place on two [SOL-ExecBench leaderboards](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard).
 - Contributed to GLM-5.3 inference optimization, reaching **630 tokens/s**.
+
+**Recognition** · [MiniCPM](https://github.com/OpenBMB/MiniCPM) Ambassador (Season 2) — a global ambassador for ModelBest's on-device model family.
 
 ## Selected projects
 
@@ -35,9 +38,9 @@ Tools to build with, and research collections to build on.
 
 | Project | What you'll find |
 | :-- | :-- |
-| **[ApxInf](https://github.com/infinigence/ApxInf)** | Core developer. A Rust and CUDA inference engine for embodied edge AI on NVIDIA Jetson Thor and Orin, with PI0.5 support. |
+| **[ApxInf](https://github.com/infinigence/ApxInf)** | Core developer. A Rust inference engine for embodied edge AI — PI0.5, PI0-FAST, GR00T, SmolVLA and Qwen3-VL on Jetson/DriveOS Thor and Orin, plus a native Apple silicon text path. |
+| **[EvoInf-EvoEngine](https://github.com/infinigence/EvoInf-EvoEngine)** | Coding agents optimize a minimal-but-complete inference engine for one model, device and workload. Published as EngineTailor ([DAI '26](https://arxiv.org/abs/2611.37129)). |
 | **[Awesome-Kernel-Workflows](https://github.com/qhy991/Awesome-Kernel-Workflows)** | Expert kernel-optimization methods packaged as runnable agent workflows. |
-| **[open-cake-ir](https://github.com/qhy991/open-cake-ir)** | Agent-driven co-evolution of GPU kernels and compilers, with typed IR, structured feedback, and validated artifacts. |
 | **[Awesome-LLM-Kernel-Agent](https://github.com/qhy991/Awesome-LLM-Kernel-Agent)** | Papers, systems, and evaluation resources for LLM-driven kernel generation and optimization. |
 | **[Awesome-LLM-Circuit-Agent](https://github.com/qhy991/Awesome-LLM-Circuit-Agent)** | Research on LLM-based RTL and analog circuit generation. |
 | **[Awesome-MegaKernel](https://github.com/qhy991/Awesome-MegaKernel)** | Whole-model kernels, persistent runtimes, and deeply fused LLM systems. |
@@ -53,7 +56,22 @@ Tools to build with, and research collections to build on.
 
 </details>
 
+## On-device & Apple Silicon
+
+Running a model on the device it ships in — Metal and ANE kernels, low-bit weights, and apps.
+
+| Project | What you'll find |
+| :-- | :-- |
+| **[MetalInfer](https://github.com/qhy991/metalinfer)** | High-performance inference kernels for Apple silicon GPU (Metal) and ANE — FlashInfer/CUTLASS-style standalone kernels with correctness gates and paired GPU-timestamp receipts. |
+| **[Apxel](https://github.com/qhy991/apxel-ios)** | An iPhone assistant built on [ApxInf Metal](https://github.com/qhy991/apxinf-metal): chat, speech, transcription and text classification, running offline on your own phone. |
+| **[apxinf-metal](https://github.com/qhy991/apxinf-metal)** | The ApxInf fork carrying the Metal backend — the on-device runtime Apxel and MetalInfer build on. |
+| **[vllm-metal](https://github.com/qhy991/vllm-metal)** | Community-maintained hardware plugin for vLLM on Apple silicon. |
+| **[Awesome-On-Device-Inference](https://github.com/qhy991/Awesome-On-Device-Inference)** | Papers, engines and hardware characterization for on-device and mobile LLM inference — GPU+NPU co-execution, the memory wall, low-bit kernels. |
+
 ## Selected research
+
+**[EngineTailor: Minimal Complete Inference Engines for Agent-Driven Optimization](https://arxiv.org/abs/2611.37129)** · DAI 2026 · [Code](https://github.com/infinigence/EvoInf-EvoEngine)<br>
+Each model-device-workload target gets a minimal but complete engine, and manager and worker agents optimize it behind an independent acceptance gate. On Jetson AGX Orin, the strict-BF16 PI0.5 product cut end-to-end action latency 43.0% versus PhyAI (190.3 vs 333.9 ms).
 
 **[CircuitWeave](https://arxiv.org/abs/2607.23523)** · arXiv preprint, 2026<br>
 Topology-behavior alignment for executable multimodal RTL generation, connecting schematics with natural-language specifications.
@@ -82,11 +100,12 @@ Multi-agent collaboration and collective intelligence for circuit generation.
 
 ## Working stack
 
-**Kernels & systems** · `CUDA` `Triton` `C++` `Python` `ROCm` `Linux`<br>
+**Kernels & systems** · `CUDA` `Triton` `C++` `Rust` `Python` `ROCm` `Linux`<br>
 **Models & compilers** · `PyTorch` `SGLang` `llama.cpp` `TVM`<br>
+**On-device** · `Metal` `MSL` `MLX` `ANE` `Swift`<br>
 **Hardware** · `Verilog` `FPGA` `Computing-in-Memory`
 
 ---
 
-Open to research collaborations across **kernel optimization, AI systems, and hardware design**.<br>
+Open to research collaborations across **kernel optimization, AI systems, on-device inference, and hardware design**.<br>
 [haiyanq@buaa.edu.cn](mailto:haiyanq@buaa.edu.cn) · [Research notes](https://qhy991.github.io/blog.html)
